@@ -1,0 +1,266 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+Here's a comprehensive, professional-level Product Requirements Document (PRD) for the FertilityFlow MVP, designed to guide development and ensure alignment with business goals.
+
+## Product Requirements Document: FertilityFlow MVP
+
+**Document Version:** 1.0
+**Date:** October 26, 2023
+**Product Name:** FertilityFlow
+**Project Phase:** MVP Development (8-week sprint)
+**Prepared By:** [Your Name/Team]
+
+---
+
+### 1. Introduction
+
+#### 1.1 Purpose
+The purpose of this PRD is to define the core functionalities, technical requirements, user experience, and success metrics for the Minimum Viable Product (MVP) of FertilityFlow. FertilityFlow is an IVF care management platform designed to streamline communication, scheduling, and clinical workflows for both patients and healthcare providers undergoing or managing in-vitro fertilization (IVF) treatments. This document will serve as the primary source of truth for the development team and stakeholders, ensuring a shared understanding of the product's scope and objectives.
+
+#### 1.2 Vision
+To empower IVF patients with greater control and understanding of their treatment journey while enabling healthcare providers to deliver more efficient, personalized, and coordinated care, ultimately improving IVF outcomes and reducing patient stress.
+
+#### 1.3 Mission
+To develop a secure, intuitive, and scalable IVF care management platform that simplifies scheduling, enhances communication, and digitizes clinical workflows, leveraging modern web technologies to create a best-in-class solution.
+
+#### 1.4 Goals for MVP
+*   **Launch within 8 weeks:** Deliver a functional MVP for beta testing within the specified timeline.
+*   **Core Functionality:** Implement essential features for patient scheduling, basic patient portal access, and foundational provider dashboard capabilities.
+*   **Security & Compliance:** Establish robust HIPAA-compliant data security and privacy measures.
+*   **User Adoption:** Facilitate initial beta user engagement and gather feedback for future iterations.
+*   **Technical Foundation:** Build a scalable and maintainable architecture for future enhancements.
+
+#### 1.5 Stakeholders
+*   **Product Owner/Project Lead:** Overall vision, strategy, and prioritization.
+*   **Development Team:** Implementation and technical design.
+*   **Clinical Advisors/Medical Team:** Clinical workflow validation and medical accuracy.
+*   **Patients (Beta Testers):** User experience feedback.
+*   **Healthcare Providers (Beta Testers):** Workflow efficiency and usability feedback.
+
+---
+
+### 2. User Stories & Personas (MVP Focus)
+
+#### 2.1 Key User Personas
+
+**2.1.1 Dr. Emily Carter - Reproductive Endocrinologist**
+*   **Background:** 45 years old, busy clinic, uses various systems. Values efficiency, accurate patient data, and streamlined communication.
+*   **Needs:** Quickly view patient schedules, assign protocols, track progress, communicate securely with patients and staff, ensure HIPAA compliance.
+*   **Pain Points:** Manual scheduling errors, disjointed patient communication, time-consuming chart review.
+
+**2.1.2 Sarah Chen - IVF Patient**
+*   **Background:** 32 years old, undergoing her first IVF cycle. Anxious, needs clear instructions, reminders, and easy access to information. Tech-savvy but stressed.
+*   **Needs:** Understand her treatment plan, receive timely reminders for meds/appointments, securely message her care team, view her calendar, track insurance.
+*   **Pain Points:** Forgetting medications, confusion about next steps, difficulty reaching clinic staff, feeling overwhelmed.
+
+#### 2.2 User Stories (MVP)
+
+**As a Patient (Sarah):**
+*   **US-P-001:** I want to **log in securely** to my personal portal so I can access my treatment information.
+*   **US-P-002:** I want to **view my upcoming appointments, medication schedule, and lab tests** on a centralized calendar so I know what to expect daily.
+*   **US-P-003:** I want to **receive automated reminders** (e.g., email/SMS opt-in) for my medication doses and appointments so I don't miss anything critical.
+*   **US-P-004:** I want to be able to **send and receive secure messages with my care team** so I can ask questions and get timely responses.
+*   **US-P-005:** I want to **access educational resources** (e.g., links to articles/videos) about my IVF journey so I can better understand the process.
+
+**As a Provider (Dr. Carter):**
+*   **US-R-001:** I want to **log in securely** to the provider dashboard so I can manage my patients.
+*   **US-R-002:** I want to **view a daily/weekly schedule of my patients' appointments and IVF cycle milestones** so I can plan my day effectively.
+*   **US-R-003:** I want to be able to **view a specific patient's profile** including their current cycle status, upcoming tasks, and communication history.
+*   **US-R-004:** I want to be able to **send and receive secure messages with individual patients** so I can provide personalized guidance.
+*   **US-R-005:** I want to be able to **assign pre-defined IVF protocols to patients** so their treatment plan is automatically populated.
+
+---
+
+### 3. Functional Requirements (MVP)
+
+#### 3.1 Patient Portal
+
+*   **FR-PP-001: Secure Authentication:** Users can register (via clinic invite) and log in using secure credentials (email/password).
+*   **FR-PP-002: Dashboard/Home View:** Displays a summary of upcoming events, recent messages, and quick links.
+*   **FR-PP-003: Interactive Calendar:** Displays all scheduled appointments, medication times, lab tests, and cycle milestones.
+    *   **Sub-feature:** Timezone-aware display for medication reminders.
+*   **FR-PP-004: Secure Messaging:** Patients can initiate and respond to messages with their assigned care team. Message history is maintained.
+*   **FR-PP-005: Reminders:** Configurable (opt-in) email/SMS notifications for upcoming medications and appointments.
+*   **FR-PP-006: Basic Education Resources:** A section linking to pre-approved external educational content or simple in-app informational articles.
+*   **FR-PP-007: Profile Management:** Patients can view/update basic profile information (e.g., contact details, notification preferences).
+
+#### 3.2 Provider Dashboard
+
+*   **FR-PD-001: Secure Authentication:** Providers can register (via admin invite) and log in using secure credentials.
+*   **FR-PD-002: Dashboard/Home View:** Overview of clinic activity, summary of patient statuses, and quick access to active patients.
+*   **FR-PD-003: Patient List & Search:** View a list of all assigned patients with basic status. Search/filter functionality.
+*   **FR-PD-004: Patient Profile View:** Detailed view of a selected patient, including:
+    *   Cycle status and history (basic view).
+    *   Upcoming appointments/medications.
+    *   Communication history.
+*   **FR-PD-005: Secure Messaging:** Providers can initiate and respond to messages with individual patients.
+*   **FR-PD-006: IVF Protocol Assignment (Basic):** Ability to select and assign pre-defined IVF protocols (e.g., "Short Protocol," "Long Protocol") to a patient. This populates a basic schedule of generic steps (e.g., "Start Stimulating Meds," "Egg Retrieval"). *Note: This MVP will not include highly detailed, customizable protocol editing.*
+*   **FR-PD-007: Scheduling Overview:** A calendar view showing provider's scheduled appointments and patient cycle milestones.
+
+---
+
+### 4. Non-Functional Requirements
+
+#### 4.1 Performance
+*   **NFR-P-001:** Page load times for critical sections (dashboard, calendar) should be under 3 seconds on a standard broadband connection.
+*   **NFR-P-002:** API response times for data retrieval (e.g., patient profile, calendar events) should be under 500ms for 90% of requests.
+
+#### 4.2 Security & Compliance
+*   **NFR-SC-001: HIPAA Compliance:** All data storage, transmission, and processing must adhere strictly to HIPAA regulations. This includes:
+    *   End-to-end encryption (data in transit and at rest).
+    *   Access controls (role-based authentication).
+    *   Audit trails for all data access and modifications.
+    *   Strict logging and monitoring.
+    *   Business Associate Agreements (BAAs) with all third-party services.
+*   **NFR-SC-002: Authentication:** Implement strong password policies, multi-factor authentication (MFA) capability (for providers, optional for patients), and session management.
+*   **NFR-SC-003: Authorization:** Role-based access control (RBAC) ensuring users only access data and functions relevant to their role (Patient, Provider).
+*   **NFR-SC-004: Data Privacy:** Strict adherence to patient data privacy principles. No sharing or selling of patient data.
+
+#### 4.3 Scalability
+*   **NFR-S-001:** Architecture should support growth to hundreds of thousands of patients and thousands of providers without significant re-architecture.
+*   **NFR-S-002:** Database schema and API design should be extensible to accommodate future features (e.g., more complex billing, advanced analytics).
+
+#### 4.4 Usability & Accessibility
+*   **NFR-UA-001: Intuitive User Interface:** Design should be clean, logical, and easy to navigate for both tech-savvy and less tech-savvy users.
+*   **NFR-UA-002: Responsive Design:** The platform must be fully functional and aesthetically pleasing across various devices (desktop, tablet, mobile).
+*   **NFR-UA-003: WCAG Compliance:** Aim for WCAG 2.1 AA accessibility standards (e.g., keyboard navigation, screen reader compatibility, sufficient color contrast).
+
+#### 4.5 Reliability & Maintainability
+*   **NFR-RM-001:** High availability (target 99.9% uptime for core services).
+*   **NFR-RM-002:** Robust error handling and logging mechanisms.
+*   **NFR-RM-003:** Codebase should be well-documented, modular, and follow best practices for maintainability and future development.
+*   **NFR-RM-004:** Regular backups of all patient data.
+
+---
+
+### 5. Technical Architecture (MVP)
+
+#### 5.1 Frontend
+*   **Framework:** React 18 + TypeScript + Vite
+*   **UI Library:** Radix UI / shadcn
+*   **Styling:** Tailwind CSS
+*   **State Management/Data Fetching:** TanStack Query
+*   **Routing:** React Router (or similar)
+*   **Accessibility:** Adherence to WCAG 2.1 AA guidelines.
+
+#### 5.2 Backend
+*   **Language/Runtime:** Node.js + Express.js
+*   **Database:** PostgreSQL
+*   **ORM:** Drizzle ORM
+*   **API Standard:** RESTful APIs
+*   **Authentication:** JWT-based authentication for both patient and provider roles.
+*   **Authorization:** Role-based access control (RBAC) middleware.
+*   **Notification Service:** Integration with a third-party SMS/email provider for reminders (e.g., Twilio, SendGrid).
+*   **Hosting:** Cloud-based (e.g., AWS, GCP, Azure) with strong security configurations.
+
+#### 5.3 Data Model (Key Entities - MVP)
+*   **User:** ID, Email, Hashed Password, Role (Patient, Provider), First Name, Last Name, Phone, Address, DOB.
+*   **Patient:** User ID, Provider ID, Current Cycle Status, Last Menstrual Period (LMP), Initial Diagnosis.
+*   **Provider:** User ID, Clinic Affiliation.
+*   **Appointment:** ID, Patient ID, Provider ID, Type (e.g., consultation, ultrasound), Date, Time, Duration, Status.
+*   **Medication:** ID, Name, Dosage, Frequency, Start Date, End Date.
+*   **Patient_Medication:** Patient ID, Medication ID, Scheduled Time, Administered (boolean), Reminder Sent (boolean).
+*   **Message:** ID, Sender ID, Recipient ID, Content, Timestamp, Read Status.
+*   **Protocol:** ID, Name, Description, Steps (JSON or separate table of Protocol_Steps).
+*   **Patient_Protocol:** Patient ID, Protocol ID, Start Date, Current Step.
+
+#### 5.4 Integration Points (MVP)
+*   **SMS/Email Gateway:** For sending reminders and notifications.
+*   **Potential future:** Billing API (basic placeholder for MVP).
+
+---
+
+### 6. Deployment & Operations
+
+#### 6.1 Development Environment
+*   Utilize Replit template code from the prototype as a starting point.
+*   Standardized local development environment setup instructions.
+*   Version control using Git (e.g., GitHub, GitLab).
+
+#### 6.2 CI/CD
+*   Automated testing and deployment pipelines for staging and production environments.
+*   Linting, unit tests, and basic integration tests.
+
+#### 6.3 Monitoring & Logging
+*   Implement application performance monitoring (APM) and centralized logging.
+*   Alerting for critical errors and system outages.
+
+---
+
+### 7. Project Plan & Timeline (MVP)
+
+*   **Duration:** 8 weeks (for MVP completion and beta readiness).
+*   **Phase 1: Setup & Core Backend (Weeks 1-2)**
+    *   Project setup, environment configuration.
+    *   Database schema design and implementation (PostgreSQL, Drizzle ORM).
+    *   User authentication (Patient, Provider) and authorization (RBAC).
+    *   Core User and Profile API endpoints.
+    *   Secure messaging API endpoints.
+*   **Phase 2: Core Frontend (Weeks 3-4)**
+    *   Patient Login/Registration UI.
+    *   Provider Login UI.
+    *   Basic Patient Portal Dashboard UI (read-only profile, message inbox).
+    *   Basic Provider Dashboard UI (patient list, message inbox).
+    *   React components with Radix UI/shadcn and Tailwind CSS.
+*   **Phase 3: Scheduling & Reminders (Weeks 5-6)**
+    *   Calendar integration (frontend) for patient view.
+    *   API endpoints for managing appointments and medication schedules.
+    *   Automated reminder service implementation (email/SMS).
+    *   Provider view of patient schedules.
+*   **Phase 4: Protocol & Refinement (Weeks 7-8)**
+    *   Basic IVF protocol assignment (provider).
+    *   Patient education section integration.
+    *   UI/UX polish and responsiveness across devices.
+    *   WCAG compliance review and adjustments.
+    *   Comprehensive security review and penetration testing (initial).
+    *   Final internal testing and bug fixing.
+*   **Beta Testing Kick-off:** End of Week 8.
+
+---
+
+### 8. Future Enhancements (Post-MVP)
+
+*   Advanced IVF protocol customization (provider).
+*   Integration with lab results and EMR/EHR systems.
+*   Billing and insurance claim tracking.
+*   Group messaging and announcements (provider to multiple patients).
+*   Telehealth integration.
+*   Patient intake forms and consent management.
+*   Advanced analytics and reporting for providers.
+*   Mobile native applications.
+
+---
+
+### 9. Success Metrics (MVP)
+
+*   **Completion Rate:** 100% of defined MVP features implemented within the 8-week timeline.
+*   **Uptime:** Achieves target 99.9% uptime during beta.
+*   **Security:** No critical security vulnerabilities identified during initial review/testing.
+*   **Beta User Engagement:**
+    *   At least 80% of invited beta users successfully log in.
+    *   Average of X secure messages exchanged per patient per week during beta.
+    *   X% of patients use the calendar feature regularly.
+*   **Provider Efficiency:** Initial feedback indicates improved workflow for basic tasks (e.g., assigning protocols, communicating).
+
+---
+
+### 10. Open Questions & Assumptions
+
+#### 10.1 Assumptions
+*   A dedicated Full-Stack Developer (or small team) with expertise in the specified tech stack is available.
+*   Replit prototype code provides a solid, clean foundation for the chosen tech stack.
+*   Clinical input and feedback for protocol definitions will be readily available.
+*   Access to beta users (patients and providers) will be secured for testing.
+*   All necessary third-party services (SMS/email gateway) can be integrated within the timeline.
+
+#### 10.2 Open Questions
+*   Specific content for patient education resources (will this be provided by clinic?).
+*   Detailed list of pre-defined IVF protocols for initial MVP implementation.
+*   Exact method for patient and provider onboarding/invitation flow (e.g., clinic staff manually inviting, self-registration with clinic code).
+*   Decision on specific third-party notification service (e.g., Twilio vs. SendGrid for SMS/email).
+*   Any immediate plans for payment processing or integration in MVP (currently out of scope, but good to clarify).
+
+---

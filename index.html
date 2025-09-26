@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <!-- X-Frame-Options is set via HTTP headers in the server, not meta tags -->
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
+
+    <!-- SEO and Accessibility -->
+    <title>FertilityFlow — IVF Care Management</title>
+    <meta name="description" content="Professional IVF care management platform for patients and healthcare providers. Secure scheduling, messaging, and treatment tracking." />
+    <meta name="keywords" content="IVF, fertility, healthcare, patient management, medical scheduling" />
+    <meta name="author" content="FertilityFlow" />
+
+    <!-- Accessibility -->
+    <meta name="theme-color" content="#3B82F6" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon.ico" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/" />
+    <meta property="og:title" content="FertilityFlow — IVF Care Management" />
+    <meta property="og:description" content="Professional IVF care management platform for patients and healthcare providers." />
+    <meta property="og:image" content="/fertility-flow-logo.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="/" />
+    <meta property="twitter:title" content="FertilityFlow — IVF Care Management" />
+    <meta property="twitter:description" content="Professional IVF care management platform for patients and healthcare providers." />
+    <meta property="twitter:image" content="/fertility-flow-logo.png" />
+  </head>
+
+  <body>
+    <div id="root" role="application" aria-label="FertilityFlow Application"></div>
+
+    <script type="module" src="/client/App.tsx"></script>
+  </body>
+</html>
