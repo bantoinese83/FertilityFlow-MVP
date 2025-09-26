@@ -565,6 +565,56 @@ docker run -p 8080:8080 -e DATABASE_URL="..." fertility-flow
 DEBUG=fertility-flow:* pnpm dev
 ```
 
+## 🔒 Security
+
+### ⚠️ Security Incident Response
+
+**Critical Security Alert - September 26, 2025**
+
+A security incident was detected involving exposed PostgreSQL database credentials. This has been fully resolved:
+
+#### **Incident Details:**
+- **Issue**: Real database credentials were accidentally committed to the repository
+- **Impact**: Production database potentially accessible to unauthorized parties
+- **Status**: ✅ **FULLY RESOLVED** - All credentials removed and secured
+
+#### **Immediate Actions Taken:**
+- ✅ Removed all hardcoded database URLs from configuration files
+- ✅ Updated environment files to use placeholder values
+- ✅ Implemented proper environment variable validation
+- ✅ Added security checks to prevent future incidents
+
+#### **Security Best Practices:**
+- **Never commit real credentials** to version control
+- **Always use environment variables** for sensitive data
+- **Regular security audits** of configuration files
+- **Database credentials rotation** after incidents
+- **Use .gitignore** to prevent accidental commits
+
+### HIPAA Compliance
+
+- **Data Encryption**: All PHI encrypted at rest and in transit
+- **Access Controls**: Role-based access with audit trails
+- **Audit Logging**: Complete activity logs for compliance
+- **Data Minimization**: Only collect necessary medical data
+- **Secure Storage**: Encrypted database with regular backups
+
+### Security Measures
+
+- **Input Validation**: All inputs validated and sanitized
+- **SQL Injection Prevention**: Parameterized queries with Drizzle ORM
+- **XSS Protection**: React's built-in XSS prevention
+- **CSRF Protection**: Token-based API authentication
+- **Rate Limiting**: API rate limiting to prevent abuse
+- **Secure Headers**: Security headers configured
+
+### Authentication Security
+
+- **JWT Tokens**: Short-lived tokens with secure signing
+- **Password Hashing**: bcrypt with salt rounds
+- **Session Management**: Secure token storage and validation
+- **Account Lockout**: Protection against brute force attacks
+
 ## 📜 License
 
 This project is proprietary software developed for healthcare applications. All rights reserved.

@@ -13,8 +13,12 @@ const port = process.env.PORT || 3001;
 // JWT secret for production
 const JWT_SECRET = process.env.JWT_SECRET || 'fertility-flow-production-jwt-secret-key-2024-super-secure';
 
-// Database connection - NEON POSTGRESQL
-const connectionString = process.env.DATABASE_URL || 'postgresql://neondb_owner:npg_U3gfSyB6IOnr@ep-ancient-pine-aegjza6w-pooler.c-2.us-east-2.aws.neon.tech/neondb?channel_binding=require&sslmode=require';
+// Database connection - requires DATABASE_URL environment variable
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error('DATABASE_URL environment variable is required. Please check your .env file.');
+}
 
 let db;
 console.log('🔗 Connecting to database:', connectionString.replace(/:[^:]*@/, ':****@'));

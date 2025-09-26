@@ -38,7 +38,8 @@ echo "🎯 Starting FertilityFlow Backend Server..."
 
 # Start the Express server on port 3001
 echo "🚀 Starting Express server on port 3001..."
-DATABASE_URL="postgresql://neondb_owner:npg_U3gfSyB6IOnr@ep-ancient-pine-aegjza6w-pooler.c-2.us-east-2.aws.neon.tech/neondb?channel_binding=require&sslmode=require" PORT=3001 node server/standalone-server.js &
+# Use environment variable or fallback to development database
+PORT=3001 node server/standalone-server.js &
 SERVER_PID=$!
 
 echo "✅ Backend server starting..."

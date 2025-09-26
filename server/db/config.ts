@@ -3,7 +3,12 @@ import postgres from 'postgres';
 import * as schema from './schema';
 
 
-const connectionString = process.env.DATABASE_URL || 'postgresql://neondb_owner:npg_U3gfSyB6IOnr@ep-ancient-pine-aegjza6w-pooler.c-2.us-east-2.aws.neon.tech/neondb?channel_binding=require&sslmode=require';
+// Database connection - requires DATABASE_URL environment variable to be set
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error('DATABASE_URL environment variable is required. Please check your .env file.');
+}
 
 let db: any;
 

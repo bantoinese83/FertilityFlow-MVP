@@ -10,8 +10,9 @@ const port = 3003;
 app.use(cors());
 app.use(express.json());
 
-const connectionString = 'postgresql://neondb_owner:npg_U3gfSyB6IOnr@ep-ancient-pine-aegjza6w-pooler.c-2.us-east-2.aws.neon.tech/neondb?channel_binding=require&sslmode=require';
-const JWT_SECRET = 'fertility-flow-production-jwt-secret-key-2024-super-secure';
+// Use environment variables for database connection
+const connectionString = process.env.DATABASE_URL || 'postgresql://username:password@localhost:5432/fertilityflow_test';
+const JWT_SECRET = process.env.JWT_SECRET || 'test-jwt-secret-key';
 
 let db;
 try {
